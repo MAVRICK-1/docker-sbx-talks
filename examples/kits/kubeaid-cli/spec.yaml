@@ -1,0 +1,17 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: KubeAid CLI
+description: KubeAid CLI and operator guidance for sandboxed agents.
+provides:
+  - kubeaid-cli@0.32.0
+capabilities:
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - github.com:443
+          - api.github.com:443
